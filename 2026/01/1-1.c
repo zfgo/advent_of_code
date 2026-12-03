@@ -14,19 +14,24 @@ int cmp(const void *a, const void *b)
     Id y = *(const Id *)b;
 
     if (x.ct < y.ct)
-        return -1;
-    if (x.ct > y.ct)
         return 1;
+    if (x.ct > y.ct)
+        return -1;
     return 0;
 }
 
-int find_most_common(int ids, int n, int maximum)
+int find_most_common(int *ids, int n, int maximum)
 {
-    static Id map[maximum+1];
+    Id map[maximum+1];
+    for (int i = 0; i < maximum+1; ++i)
+    {
+        map[i].id = 0;
+        map[i].ct = 0;
+    }
 
     for (int i = 0; i < n; ++i)
     {
-        if (map[ids[i]] == 0)
+        if (map[ids[i]].id == 0 && map[ids[i]].ct == 0)
         {
             map[ids[i]].id = ids[i];
             map[ids[i]].ct = 1;
@@ -74,6 +79,9 @@ int main(int argc, char *argv[])
         ids[n++] = id;
     }
     fclose(f);
+
+    printf("%d\n", find_most_common(ids, n, maximum));
+
 
     return 0;
 }
