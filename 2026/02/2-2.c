@@ -2,6 +2,18 @@
 #include <string.h>
 #include <stdio.h>
 
+typedef struct prog
+{
+    char c;
+    int ct;
+} Prog;
+
+char find_furthest(Prog *p, char cur, char *wps)
+{
+
+    return 'a';
+}
+
 int travel(char *program, char *wps)
 {
     int dist = 0;
@@ -9,13 +21,32 @@ int travel(char *program, char *wps)
     int n = strlen(program);
     char cur;
 
+    // make the struct
+    Prog p[strlen(wps)];
+
+    for (int i = 0; i < strlen(wps); ++i)
+    {
+        p[i].c = wps[i];
+        p[i].ct = 0;
+    }
+
     for (int i = 0; i < n-1; ++i)   // subtract 1 bc of \n
     {
-        cur = program[i];
-        //printf("cur: %c\n", cur);
+        char target = program[i];
+        char *ptr = strchr(wps, target);
+        int ind;
+        if (ptr != NULL)
+        {
+            ind = ptr - wps;
+            p[ind].ct++;
+        }
+    }
+
+    cur = find_furthest(p, 'r', wps);
+    for (int i = 0; i < n-1; ++i)   // subtract 1 bc of \n
+    {
         do
         {
-            //printf("at: %c\n", wps[wp_ct]);
             ++dist;
             ++wp_ct;
             wp_ct %= 6;
@@ -23,7 +54,6 @@ int travel(char *program, char *wps)
         while (cur != wps[wp_ct]);
     }
     return dist;
-    
 }
 
 int main(int argc, char *argv[])
